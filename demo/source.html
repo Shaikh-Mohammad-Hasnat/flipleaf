@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tideline No. 12</title>
+<style>
+@font-face { font-family: 'Archivo'; src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.page { position: relative; width: 148mm; height: 210mm; overflow: hidden; break-after: page; background: #fbf8f1; color: #14203a; font: 9.4pt/1.45 Georgia, 'Times New Roman', serif; }
+.page:last-child { break-after: auto; }
+.page svg.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sans { font-family: Archivo, sans-serif; }
+.pad { position: absolute; inset: 12mm 12mm 13mm; }
+.folio { position: absolute; bottom: 6mm; font: 600 7pt Archivo, sans-serif; letter-spacing: .03em; }
+.folio.l { left: 12mm; } .folio.r { right: 12mm; }
+h1, h2, h3, p { margin: 0; }
+.mast { position: absolute; left: 9mm; right: 9mm; top: 8mm; font: 800 60pt/.9 Archivo, sans-serif; font-stretch: 66%; letter-spacing: -.01em; color: #fff4dc; text-transform: uppercase; }
+.cover-meta { position: absolute; left: 10mm; right: 10mm; top: 33mm; display: flex; justify-content: space-between; font: 700 8.6pt Archivo, sans-serif; color: #fff4dc; }
+.cover-line { position: absolute; left: 10mm; bottom: 12mm; width: 92mm; font: 800 31pt/.96 Archivo, sans-serif; font-stretch: 70%; color: #fff4dc; text-transform: uppercase; }
+.kicker { font: 700 8pt Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #c4553d; }
+.big { font: 800 44pt/.94 Archivo, sans-serif; font-stretch: 68%; text-transform: uppercase; }
+.toc { margin-top: 10mm; border-top: 1.4pt solid #14203a; }
+.toc div { display: grid; grid-template-columns: 11mm 1fr; padding: 3mm 0; border-bottom: .5pt solid #b9b4a6; }
+.toc b { font: 800 15pt/1.1 Archivo, sans-serif; font-stretch: 72%; color: #c4553d; }
+.toc h3 { font: 700 11.5pt/1.2 Archivo, sans-serif; }
+.toc p { font-size: 8.6pt; color: #4e5668; margin-top: .6mm; }
+.cols { column-count: 2; column-gap: 5.5mm; text-align: left; }
+.cols p + p { text-indent: 3.5mm; }
+.drop::first-letter { float: left; font: 800 37pt/.82 Archivo, sans-serif; color: #c4553d; padding: 1mm 1.5mm 0 0; }
+.quote { position: absolute; inset: 14mm 12mm; display: flex; flex-direction: column; justify-content: center; background: none; }
+.quote p { font: 800 39pt/.98 Archivo, sans-serif; font-stretch: 68%; text-transform: uppercase; color: #14203a; }
+.quote small { margin-top: 7mm; font: 600 9pt Archivo, sans-serif; }
+table { width: 100%; border-collapse: collapse; margin-top: 6mm; font: 7.8pt/1.3 Archivo, sans-serif; font-variant-numeric: tabular-nums; }
+th { text-align: left; padding: 1.5mm 1mm; border-bottom: 1.2pt solid #14203a; font-weight: 700; }
+td { padding: 1.32mm 1mm; border-bottom: .4pt solid #c9c4b6; }
+tr td:first-child { font-weight: 600; }
+.small { font-size: 7.6pt; line-height: 1.4; color: #4e5668; }
+.back { background: #14203a; color: #fff4dc; }
+</style>
+</head>
+<body>
+
+<section class="page" style="background:#d9644a">
+  <svg class="art" viewBox="0 0 148 210" preserveAspectRatio="none">
+    <circle cx="96" cy="94" r="36" fill="#eec77a"/>
+    <path fill="#2f7482" d="M0 120 C18 112 30 126 48 119 S84 108 104 118 S132 126 148 115 V210 H0Z"/>
+    <path fill="#26596d" d="M0 139 C24 128 40 146 62 137 S104 128 148 140 V210 H0Z"/>
+    <path fill="#14203a" d="M0 160 C22 151 46 168 74 158 S120 150 148 163 V210 H0Z"/>
+    <path fill="#fff4dc" d="M34 128 h20 l-3 5 h-14z"/><path fill="#fff4dc" d="M44 110 v17 h8z"/><path fill="#14203a" d="M43.5 108 h1 v20 h-1z"/>
+  </svg>
+  <div class="mast">Tideline</div>
+  <div class="cover-meta"><span>No. 12</span><span>A sample magazine</span></div>
+  <div class="cover-line">The<br>salt<br>issue</div>
+</section>
+
+<section class="page" style="background:#14203a">
+  <svg class="art" viewBox="0 0 148 210" preserveAspectRatio="none">
+    <circle cx="40" cy="46" r="17" fill="#fff4dc"/>
+    <g fill="#fff4dc"><circle cx="86" cy="24" r=".7"/><circle cx="110" cy="48" r=".9"/><circle cx="128" cy="20" r=".6"/><circle cx="72" cy="62" r=".6"/><circle cx="16" cy="18" r=".7"/><circle cx="134" cy="72" r=".8"/></g>
+    <path fill="#26596d" d="M0 128 C26 118 50 136 78 125 S126 118 148 130 V210 H0Z"/>
+    <path fill="#2f7482" d="M0 156 C30 144 58 166 90 152 S130 148 148 158 V210 H0Z"/>
+    <path fill="#d9644a" d="M76 118 h36 l-6 9 h-25z"/><path fill="#14203a" d="M93 86 h1.2 v32 h-1.2z"/><path fill="#eec77a" d="M94.2 88 v28 h15z"/>
+    <path fill="#fff4dc" opacity=".5" d="M70 128 h46 v1 h-46z"/>
+  </svg>
+  <span class="folio l" style="color:#fff4dc">2</span>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <p class="kicker">In this issue</p>
+    <h2 class="big" style="margin-top:2mm">Contents</h2>
+    <div class="toc">
+      <div><b>04</b><section><h3>A word from the pans</h3><p>One sentence that stayed with us.</p></section></div>
+      <div><b>05</b><section><h3>From the editor</h3><p>Why a whole issue about salt.</p></section></div>
+      <div><b>06</b><section><h3>The night shift</h3><p>Out on the water after the last ferry.</p></section></div>
+      <div><b>07</b><section><h3>Tide table</h3><p>Small print, for the very organised.</p></section></div>
+    </div>
+    <p class="small" style="position:absolute;bottom:0;left:0;right:0">Tideline is a made-up magazine. It exists to show how a flipbook feels. The places, people and tide times in it are invented.</p>
+  </div>
+  <span class="folio r">3</span>
+</section>
+
+<section class="page" style="background:#eec77a">
+  <div class="quote">
+    <p>You can wash off the salt. You can't wash off the sea.</p>
+    <small class="sans">Heard on the pans, late in the season</small>
+  </div>
+  <span class="folio l">4</span>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <p class="kicker">From the editor</p>
+    <h2 class="big" style="margin:2mm 0 7mm">Everything tastes of the sea</h2>
+    <div class="cols">
+      <p class="drop">We started this issue with a simple question: what does a coast leave behind? Not the postcards. The small, stubborn things. The white line on your boots. The rust on every gate. The smell in a coat you haven't worn since last winter.</p>
+      <p>Salt turned out to be the answer, and then it turned out to be everywhere. It sets the rhythm of the harbour and the price of the morning's catch. It decides which paint lasts and which roofs need mending.</p>
+      <p>So we spent a season following it. We sat with the people who rake it, sailed with the people who curse it, and ate far too much of the food it makes possible.</p>
+      <p>Read this one slowly. Better yet, read it with your window open.</p>
+      <p style="text-indent:0;margin-top:3mm;font:700 8.6pt Archivo,sans-serif">The editors</p>
+    </div>
+  </div>
+  <span class="folio r">5</span>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <p class="kicker">Feature</p>
+    <h2 class="big" style="margin:2mm 0 6mm">The night shift</h2>
+    <div class="cols">
+      <p class="drop">The last ferry leaves at nine. By ten the harbour has gone quiet enough to hear ropes creak, and that is when the small boats start their engines.</p>
+      <p>They go out in pairs, without much talk. Everyone already knows the route: past the broken light, along the sandbar, then straight out until the town is a thin orange line behind them.</p>
+      <p>"You don't look at the water," one skipper told us. "You listen to it. It's louder when something's changing."</p>
+      <p>He has done this for thirty years, and he still checks the sky the way other people check their phones. Every few minutes, without thinking. His hands stay busy with the net the whole time.</p>
+      <p>By four the boxes are full, or they aren't. Nobody complains either way. The engines turn for home, the gulls find them, and the first tea stall on the quay lights its stove.</p>
+      <p>Most of the town will never see any of this. They'll just buy fish in the morning and say it's fresh.</p>
+    </div>
+  </div>
+  <span class="folio l">6</span>
+</section>
+
+<section class="page">
+  <div class="pad">
+    <p class="kicker">For the very organised</p>
+    <h2 class="big" style="margin-top:2mm">Tide table</h2>
+    <table id="tides"><thead><tr><th>Day</th><th>High</th><th>Metres</th><th>Low</th><th>Metres</th><th>Sunrise</th></tr></thead><tbody></tbody></table>
+    <p class="small" style="margin-top:4mm">These times are invented for this sample. Please don't plan a boat trip around them. Zoom in on this page to see how sharp small print stays.</p>
+  </div>
+  <span class="folio r">7</span>
+</section>
+
+<section class="page back">
+  <svg class="art" viewBox="0 0 148 210" preserveAspectRatio="none">
+    <circle cx="74" cy="88" r="20" fill="#d9644a"/>
+    <path fill="#26596d" d="M0 104 C26 95 50 112 78 102 S126 96 148 106 V210 H0Z"/>
+  </svg>
+  <div class="cover-line" style="width:auto;right:10mm;bottom:14mm;font-size:24pt">Next issue:<br>the wind</div>
+</section>
+
+<script>
+const body = document.querySelector('#tides tbody')
+const pad = (n) => String(n).padStart(2, '0')
+for (let d = 1; d <= 26; d++) {
+  const hi = (d * 53 + 240) % 720, lo = (hi + 372) % 720
+  const time = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`
+  body.insertAdjacentHTML('beforeend', `<tr><td>${d}</td><td>${time(hi)}</td><td>${(3.1 + ((d * 7) % 12) / 10).toFixed(1)}</td><td>${time(lo)}</td><td>${(0.4 + ((d * 5) % 9) / 10).toFixed(1)}</td><td>06:${pad(10 + d)}</td></tr>`)
+}
+</script>
+</body>
+</html>

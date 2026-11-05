@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>{{TITLE}}</title>
+<style>{{CSS}}</style>
+</head>
+<body class="mg">
+<header class="mg-bar">
+  <h1 class="mg-title">{{TITLE}}</h1>
+  <form class="mg-count" data-go novalidate>
+    <input class="mg-page" data-page type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" aria-label="Go to page" title="Type a page number and press Enter">
+    <span data-total></span>
+  </form>
+  <div class="mg-tools">
+    <span class="mg-turn" dir="{{DIR}}">
+      <button type="button" class="mg-btn" data-prev aria-label="Previous page" title="Previous page"><span class="mg-arrow"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></span></button>
+      <button type="button" class="mg-btn" data-next aria-label="Next page" title="Next page"><span class="mg-arrow"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span></button>
+    </span>
+    <button type="button" class="mg-btn" data-view data-mode="double" aria-label="Show one page" title="Show one page"><svg class="mg-show-one" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/></svg><svg class="mg-show-two" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h9v14H3zM12 5h9v14h-9z"/></svg></button>
+    <button type="button" class="mg-btn" data-thumbs aria-expanded="false" aria-label="All pages" title="All pages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg></button>
+    <button type="button" class="mg-btn mg-wide" data-zoom-out aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4M8 11h6"/></svg></button>
+    <button type="button" class="mg-btn mg-wide" data-zoom-in aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4M8 11h6M11 8v6"/></svg></button>
+    <button type="button" class="mg-btn" data-full aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+<main class="mg-stage" data-stage role="img" aria-label="{{TITLE}}, an open book">
+  <canvas data-book-canvas></canvas>
+  <noscript><p class="mg-note">This book needs JavaScript. Open the file in Chrome, Edge, Firefox or Safari.</p></noscript>
+</main>
+<nav class="mg-strip" data-strip hidden aria-label="All pages"></nav>
+<p class="mg-print">This book can't be printed from here. Please print the original PDF.</p>
+<script type="application/json" id="mag-data">{{DATA}}</script>
+{{PAGES}}
+<script>{{JS}}</script>
+</body>
+</html>

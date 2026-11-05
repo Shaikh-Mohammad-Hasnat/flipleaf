@@ -1,0 +1,42 @@
+{
+  "name": "flipleaf",
+  "version": "1.0.0",
+  "description": "Turn a PDF into a flipbook with real page turns, as one offline HTML file.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "demo": "node scripts/make-demo.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/e2e.mjs test-output"
+  },
+  "keywords": [
+    "flipbook",
+    "pdf",
+    "webgl",
+    "page-turn",
+    "offline"
+  ],
+  "author": "Shaikh Mohammad Hasnat",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "pdfjs-dist": "6.4.299"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "5.3.0",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.64.1"
+  },
+  "private": true,
+  "homepage": "https://flipleaf.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shaikh-Mohammad-Hasnat/flipleaf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Shaikh-Mohammad-Hasnat/flipleaf/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

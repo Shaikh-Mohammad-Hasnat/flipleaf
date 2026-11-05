@@ -1,0 +1,53 @@
+:root { --mg-ink: #15171c; --mg-muted: #6a707c; --mg-line: #e4e6eb; --mg-accent: #3d51c4; --mg-text: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #e9ebef; }
+.mg { display: flex; flex-direction: column; height: 100vh; height: 100dvh; font-family: var(--mg-text); color: var(--mg-ink); -webkit-tap-highlight-color: transparent; }
+
+.mg-bar { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; flex: none; min-height: 52px; padding: 4px 12px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); background: #fff; border-bottom: 1px solid var(--mg-line); }
+.mg-title { flex: 1 1 auto; min-width: 0; margin: 0; font-weight: 600; font-size: .98rem; letter-spacing: -.01em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-count { display: flex; align-items: center; gap: 7px; flex: none; margin: 0; font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--mg-muted); white-space: nowrap; }
+/* 16px, because iPhones zoom the whole page when a smaller box gets focus */
+.mg-page { min-width: 3.4em; height: 34px; padding: 0 6px; border: 1px solid #d3d6dd; border-radius: 8px; background: #fff; color: var(--mg-ink); font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; text-align: center; direction: ltr; transition: border-color .15s ease, box-shadow .15s ease; }
+.mg-page:hover { border-color: #b4b8c2; }
+.mg-page:focus { outline: 0; border-color: var(--mg-accent); box-shadow: 0 0 0 3px #eef0fb; }
+html.embed, html.embed body, html.embed .mg-stage { background: transparent; }
+html.embed .mg-stage { background-image: none; }
+html.embed .mg-bar, html.embed .mg-strip { display: none; }
+.mg-tools, .mg-turn { display: flex; align-items: center; gap: 2px; flex: none; }
+.mg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 38px; height: 38px; padding: 0 7px; border: 0; border-radius: 8px; background: transparent; color: #3f444e; font: inherit; font-size: .92rem; text-decoration: none; cursor: pointer; transition: background .15s ease, color .15s ease; }
+.mg-btn:hover { background: #f1f2f5; color: var(--mg-ink); }
+.mg-btn:focus-visible { outline: 2px solid var(--mg-accent); outline-offset: 1px; }
+.mg-btn[disabled] { opacity: .32; cursor: default; background: transparent; }
+.mg-btn[aria-expanded='true'] { background: #eef0fb; color: var(--mg-accent); }
+.mg-btn svg { display: block; }
+.mg-btn[hidden] { display: none; }
+/* The view button shows the view it will switch to. */
+.mg-btn[data-mode='double'] .mg-show-two, .mg-btn[data-mode='single'] .mg-show-one { display: none; }
+.mg-turn .mg-arrow { display: block; }
+.mg-turn[dir='rtl'] .mg-arrow { transform: scaleX(-1); }
+
+.mg-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: #e9ebef radial-gradient(120% 90% at 50% 36%, #f4f5f7, #e4e6eb 72%); }
+.mg-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-drag: none; }
+.mg-note { position: absolute; inset: 0; margin: auto; width: min(32rem, calc(100% - 32px)); height: fit-content; padding: 20px; border-radius: 14px; background: #fff; color: var(--mg-ink); line-height: 1.6; text-align: center; }
+
+.mg-strip { position: relative; z-index: 3; flex: none; display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; overscroll-behavior-x: contain; background: #fff; border-top: 1px solid var(--mg-line); scrollbar-width: thin; scrollbar-color: #c7cad1 transparent; }
+.mg-strip[hidden] { display: none; }
+.mg-th { position: relative; flex: none; width: 74px; padding: 0; border: 0; border-radius: 4px; background: #f1f2f5; cursor: pointer; overflow: hidden; outline: 2px solid transparent; outline-offset: 1px; box-shadow: 0 0 0 1px var(--mg-line); transition: outline-color .15s ease; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mg-th:hover { outline-color: #b4b8c2; }
+.mg-th:focus-visible, .mg-th[aria-current='true'] { outline-color: var(--mg-accent); }
+.mg-th canvas { display: block; width: 100%; height: auto; pointer-events: none; }
+.mg-th span { position: absolute; inset-inline-end: 3px; bottom: 3px; padding: 0 5px; border-radius: 4px; background: rgba(21, 23, 28, .78); color: #fff; font-family: var(--mg-text); font-size: 11px; line-height: 16px; direction: ltr; }
+
+.mg-print { display: none; }
+
+@media (max-width: 860px) { .mg-title { display: none; } .mg-count { margin-inline-start: auto; } .mg-bar { gap: 4px; padding-inline: 8px; } .mg-btn { min-width: 36px; padding: 0 3px; } }
+@media (max-width: 520px) { .mg-wide { display: none; } .mg-count { font-size: .84rem; } }
+
+@media (max-height: 480px) { .mg-bar { min-height: 42px; padding-block: 1px; } .mg-btn { height: 36px; } }
+
+@media print {
+  html, body { background: #fff; }
+  .mg { display: block; height: auto; color: #000; }
+  .mg-bar, .mg-stage, .mg-strip { display: none !important; }
+  .mg-print { display: block; padding: 2cm; font-size: 14pt; text-align: center; }
+}

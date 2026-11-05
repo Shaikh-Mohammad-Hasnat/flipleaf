@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Turn a PDF into a flipbook with real page turns. Download one HTML file that works offline. No sign-up, and your PDF stays on your device.">
+<title>Flipleaf: Turn a PDF into a flipbook online</title>
+<link rel="canonical" href="https://flipleaf.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flipleaf">
+<meta property="og:url" content="https://flipleaf.vercel.app/">
+<meta property="og:title" content="Flipleaf: Turn a PDF into a flipbook online">
+<meta property="og:description" content="Turn a PDF into a flipbook with real page turns. Download one HTML file that works offline. No sign-up, and your PDF stays on your device.">
+<meta property="og:image" content="https://flipleaf.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Flipleaf","url":"https://flipleaf.vercel.app/"},{"@context":"https://schema.org","@type":"WebApplication","name":"Flipleaf","url":"https://flipleaf.vercel.app/","description":"Turn a PDF into a flipbook with real page turns. Download one HTML file that works offline. No sign-up, and your PDF stays on your device.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and WebGL"}]</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="#15171c" d="M3 0h18l8 8v24H3z"/><path fill="#8b909b" d="M21 0l8 8h-8z"/></svg>Flipleaf</a>
+  <div class="top-right"><nav aria-label="Page sections"><a href="#how">How it works</a><a href="#inside">What you get</a><a href="#faq">FAQ</a></nav><a class="btn primary small" href="#top">Make a flipbook</a></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>PDF in.<br><span>Flipbook out.</span></h1>
+    <p class="lede">Flipleaf turns your PDF into a flipbook with pages that really turn. Download it as one HTML file that opens offline.</p>
+
+    <div class="sheet" id="sheet">
+        <section id="pick">
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="application/pdf,.pdf">
+            <svg class="drop-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>
+            <span class="drop-title hide-touch">Drop your PDF here</span>
+            <span class="drop-hint hide-touch">or choose it from your device</span>
+            <span class="btn primary">Choose PDF</span>
+          </label>
+          <p class="error" id="error" role="alert" hidden></p>
+          <ul class="promises">
+            <li>No sign-up</li>
+            <li>Never uploaded</li>
+            <li>Up to 200 pages</li>
+          </ul>
+        </section>
+
+        <section id="work" hidden>
+          <p class="label">Making your flipbook</p>
+          <p class="file-name" id="work-name"></p>
+          <div class="bar" role="progressbar" aria-labelledby="work-count" aria-valuemin="0" id="bar"><span id="bar-fill"></span></div>
+          <div class="work-foot">
+            <p class="count" id="work-count" aria-live="polite">Opening your PDF...</p>
+            <button type="button" class="link" id="cancel">Cancel</button>
+          </div>
+        </section>
+
+        <section id="ready" hidden>
+          <p class="label">Your flipbook is ready</p>
+          <div class="result">
+            <canvas id="cover" width="200" height="280" aria-hidden="true"></canvas>
+            <div class="result-body">
+              <label class="field"><span>Title</span><input type="text" id="title" maxlength="120"></label>
+              <fieldset class="field">
+                <legend>Reading direction</legend>
+                <div class="seg">
+                  <label><input type="radio" name="dir" value="ltr" checked><span>Left to right</span></label>
+                  <label><input type="radio" name="dir" value="rtl"><span>Right to left</span></label>
+                </div>
+              </fieldset>
+              <p class="stats" id="stats"></p>
+            </div>
+          </div>
+          <p class="warn" id="heavy" hidden>This is a big file. It may open slowly or fail on older phones.</p>
+          <div class="actions">
+            <button type="button" class="btn primary" id="download">Download HTML</button>
+            <button type="button" class="btn" id="preview">Full preview</button>
+          </div>
+          <p class="fine">On a phone, open the file in Chrome or Safari. Chat app previews may not show it properly.</p>
+          <button type="button" class="link" id="again">Make another flipbook</button>
+        </section>
+    </div>
+  </div>
+
+  <figure class="stagebook">
+    <iframe id="book-frame" title="A flipbook you can drag" tabindex="-1"></iframe>
+    <button type="button" class="poster" id="demo-open" aria-label="Open the sample flipbook">
+      <img src="demo/p1.jpg" alt="Cover of a sample flipbook" width="424" height="600">
+      <span class="btn">Try the sample</span>
+    </button>
+    <figcaption id="book-hint">This one's live. Drag a page by its corner.</figcaption>
+  </figure>
+</section>
+
+<section class="how" id="how">
+  <h2>Three steps. No account.</h2>
+  <ol class="steps">
+    <li>
+      <div class="art art-pdf" aria-hidden="true"><img src="demo/p4.jpg" alt="" loading="lazy"><img src="demo/p2.jpg" alt="" loading="lazy"><img src="demo/p1.jpg" alt="" loading="lazy"></div>
+      <h3>Choose a PDF</h3>
+      <p>Magazines, catalogues, brochures, yearbooks, comics. Any PDF without a password.</p>
+    </li>
+    <li>
+      <div class="art art-book" aria-hidden="true"><img src="demo/p2.jpg" alt="" loading="lazy"><img src="demo/p3.jpg" alt="" loading="lazy"></div>
+      <h3>Your browser builds it</h3>
+      <p>Every page is drawn sharp, right on your device. You can preview it and set the reading direction.</p>
+    </li>
+    <li>
+      <div class="art art-phone" aria-hidden="true"><div class="phone"><img src="demo/p1.jpg" alt="" loading="lazy"></div></div>
+      <h3>Download and share</h3>
+      <p>You get one HTML file. Send it like any other file, or put it on your own website.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="inside" id="inside">
+  <div class="inside-head">
+    <h2>What's in the file</h2>
+    <p>Everything is packed into one file, with nothing else to install.</p>
+  </div>
+  <dl class="spec">
+    <div><dt>Page turns</dt><dd>Pages bend from wherever you hold them, follow your finger and fall with weight.</dd></div>
+    <div><dt>Find a page</dt><dd>Type a page number to jump there, or pick from the page thumbnails.</dd></div>
+    <div><dt>One or two pages</dt><dd>Phones held upright show one page at a time. On a bigger screen, a button switches between one page and an open book.</dd></div>
+    <div><dt>Sharp text</dt><dd>Pages are stored up to 1600 px wide, so small print stays readable. Pinch or zoom in for more.</dd></div>
+    <div><dt>Offline</dt><dd>Once it's on your device, the book opens with no internet.</dd></div>
+    <div><dt>Right-to-left books</dt><dd>Urdu, Arabic and other right-to-left books turn the right way.</dd></div>
+    <div><dt>Privacy</dt><dd>Your PDF is converted in your browser and is never sent to a server.</dd></div>
+  </dl>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <div class="faq-list">
+    <details><summary>Is my PDF uploaded anywhere?</summary><p>No. "Upload" here only means choosing the file. Your browser does all the work, and the PDF stays on your device.</p></details>
+    <details><summary>Why an HTML file and not a PDF?</summary><p>PDF viewers decide how pages move, and they can't run a page-turning book. An HTML file can, and every modern browser can open one.</p></details>
+    <details><summary>How big will the file be?</summary><p>It depends on your pages. Expect very roughly 0.1 to 0.5 MB per page. You'll see the exact size before you download.</p></details>
+    <details><summary>Can readers select or search the text?</summary><p>Not yet. Pages are stored as images, so text can't be selected or searched, and links in the PDF won't work.</p></details>
+    <details><summary>Can I share it on WhatsApp?</summary><p>Yes, send it as a document. Readers should save it and open it in a browser, because the preview inside a chat app may not show it properly.</p></details>
+    <details><summary>What about a PDF with a password?</summary><p>Remove the password first, then choose the file again.</p></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Flipleaf. Your PDF stays on your device.</p>
+  <a class="btn small" href="#top">Back to top</a>
+</footer>
+
+<div class="preview" id="preview-box" hidden>
+  <div class="preview-bar"><span>Preview</span><button type="button" class="btn small" id="preview-close">Close</button></div>
+  <iframe id="preview-frame" title="Book preview" allow="fullscreen"></iframe>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
